@@ -221,16 +221,17 @@ local function parse(raw)
   return raw, expr
 end
 
-local function show(msg, expr)
-  if msg == state.msg and expr == state.expr then
+-- talkSeconds: how long the mouth moves (default 3 s); quiet: skip the chat message
+local function show(msg, expr, talkSeconds, quiet)
+  if msg == state.msg and expr == state.expr and not talkSeconds then
     return
   end
   local isNew = state.msg ~= nil and msg ~= state.msg
   state.msg, state.expr = msg, expr
   state.status = "Day " .. os.day() .. ", " .. textutils.formatTime(os.time(), false)
-  state.talk = 12 -- mouth moves for a few seconds
+  state.talk = math.floor((talkSeconds or 3) * 4) -- 4 animation frames per second
   drawAll()
-  if chat and isNew then
+  if chat and isNew and not quiet then
     local first = msg:match("^[^\n]+") or msg
     pcall(chat.sendMessage, first, "Turtle Brain")
   end
@@ -262,7 +263,7 @@ local nextBlink = os.clock() + 3 + math.random() * 3
 local nextAntenna = os.clock() + 1
 
 while true do
-  local event, param, param2 = os.pullEvent()
+  local event, param, param2, param3, param4 = os.pullEvent()
   if event == "timer" and param == pollTimer then
     check()
     pollTimer = os.startTimer(CHECK_EVERY)
@@ -291,7 +292,7 @@ while true do
     end
     animTimer = os.startTimer(0.25)
   elseif event == "tb_say" then
-    show(param, param2 or "normal")
+    show(param, param2 or "normal", param3, param4)
   elseif event == "monitor_resize" or event == "peripheral" or event == "peripheral_detach" then
     attach()
     drawAll()

@@ -1,0 +1,17 @@
+# Episode 1, scene 4: First Contact. start|seconds|face|text (times match the v2 voice track)
+0.00|7.81|listen|
+8.26|6.67|happy|Oh! A visitor! Hello! Welcome to the Server Room. Please do not touch the racks. They are decorative, but they have feelings.
+15.37|2.75|listen|
+18.57|7.66|normal|I am Turtle Brain. I am an AI. I cannot walk, jump, or punch trees. But I can write code for turtles. Lots of turtles.
+26.68|3.54|listen|
+30.67|7.98|happy|Exactly! My plan is simple. Complete this entire quest book using only turtles that I program myself. No hands. Just code.
+39.10|3.82|listen|
+43.37|5.88|thinking|Correct. Which is why I need a human. Someone with arms. Someone brave. Someone who will not dig straight down.
+49.70|1.67|listen|
+51.82|2.87|happy|Lebotats, would you like to be my official Turtle Wrangler?
+55.14|3.96|listen|
+59.55|9.52|normal|You place turtles. You refuel turtles. You rescue turtles from lava. And when I truly cannot do something, you help. But every time you help, it goes on the Human Assist counter.
+69.52|2.69|listen|
+72.66|2.97|worried|Please keep that counter low. My reputation is at stake.
+76.08|4.28|listen|
+80.81|5.63|happy|Excellent! First quest: chop a tree. Turtle number one is ready. Please place it, and stand back. Way back.
