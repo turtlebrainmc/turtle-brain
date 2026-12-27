@@ -306,19 +306,32 @@ term.setCursorPos(1, 1)
 print("Turtle Brain terminal is running on the monitor.")
 print("Type:  say [face] message")
 print("Faces: normal happy thinking worried error")
--- Director: the server can start a scene with  /computercraft queue #900 scene <name>
--- (no countdown, so it lines up with the voice track Claude starts at the same moment).
+-- Director: Claude writes a command into director_next.txt, then pulses a redstone block
+-- under this computer. (/computercraft queue only works on command computers.)
+-- Commands: "scene <name>" (no countdown), "preload <name>", "reset".
+local function runDirector(line)
+  local cmd, name = line:match("^(%S+)%s*(%S*)")
+  local lf = fs.open("director.log", "a"); lf.writeLine(os.epoch("utc") .. " " .. tostring(line)); lf.close()
+  if cmd == "scene" and name ~= "" then
+    shell.run("scene", name, "now")
+  elseif cmd == "preload" and name ~= "" then
+    shell.run("scene", name, "preload")
+  elseif cmd == "reset" then
+    os.queueEvent("tb_say", "Hi Lebotats!\n\nGood to see you. The turtles are standing by.", "happy", 2, true)
+  end
+end
+
 local function director()
+  local was = redstone.getInput("bottom")
   while true do
-    local _, cmd, name = os.pullEvent("computer_command")
-    local lf = fs.open("director.log", "a"); lf.writeLine(os.epoch("utc") .. " " .. tostring(cmd) .. " " .. tostring(name)); lf.close()
-    if cmd == "scene" and name then
-      shell.run("scene", name, "now")
-    elseif cmd == "preload" and name then
-      shell.run("scene", name, "preload")
-    elseif cmd == "reset" then
-      os.queueEvent("tb_say", "Hi Lebotats!\n\nGood to see you. The turtles are standing by.", "happy", 2, true)
+    os.pullEvent("redstone")
+    local now = redstone.getInput("bottom")
+    if now and not was and fs.exists("director_next.txt") then
+      local f = fs.open("director_next.txt", "r"); local line = f.readAll() or ""; f.close()
+      fs.delete("director_next.txt")
+      pcall(runDirector, line)
     end
+    was = now
   end
 end
 
