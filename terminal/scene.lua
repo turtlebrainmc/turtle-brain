@@ -22,6 +22,7 @@ else
     return
   end
   text = r.readAll(); r.close()
+  fs.makeDir("scenes")
   local f = fs.open(cache, "w"); f.write(text); f.close()
 end
 if mode == "preload" then print("Loaded " .. name) return end

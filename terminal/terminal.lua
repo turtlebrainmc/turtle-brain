@@ -311,6 +311,7 @@ print("Faces: normal happy thinking worried error")
 local function director()
   while true do
     local _, cmd, name = os.pullEvent("computer_command")
+    local lf = fs.open("director.log", "a"); lf.writeLine(os.epoch("utc") .. " " .. tostring(cmd) .. " " .. tostring(name)); lf.close()
     if cmd == "scene" and name then
       shell.run("scene", name, "now")
     elseif cmd == "preload" and name then
