@@ -10,7 +10,7 @@ log.start("stairs")
 
 local COBBLE = "minecraft:cobblestone"
 local TORCH = "minecraft:torch"
-local TORCH_EVERY = 5
+local TORCH_EVERY = 4
 local args = { ... }
 local goal = tonumber(args[1]) or 64
 local maxSteps = tonumber(args[2]) or 50
