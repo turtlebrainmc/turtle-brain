@@ -1,0 +1,4 @@
+# Episode 2 s01-cold-open. start|seconds|face|text
+0.00|1.36|worried|We need to talk about the assist.
+1.81|2.07|listen|
+4.34|1.62|worried|It was one tree. It had a family.

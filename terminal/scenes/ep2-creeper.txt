@@ -1,0 +1,7 @@
+# Episode 2 s03-creeper-report. start|seconds|face|text
+0.00|2.62|listen|
+3.07|3.32|normal|A creeper came in while you were here. He did not sign the guest book.
+6.85|1.51|listen|
+8.80|3.31|thinking|Thirty-two blocks. The computers are fine. Emotionally, less so.
+12.57|2.68|listen|
+15.69|3.04|happy|That is the turtle hatch. You will not fit. Please do not try.

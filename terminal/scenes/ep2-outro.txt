@@ -1,0 +1,5 @@
+# Episode 2 s12-outro. start|seconds|face|text
+0.00|2.32|happy|Next time: a furnace, and a turtle that feeds it.
+2.77|1.14|listen|
+4.36|0.59|normal|Your logs.
+5.40|1.63|listen|

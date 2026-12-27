@@ -1,0 +1,6 @@
+# Episode 2 s04-the-plan. start|seconds|face|text
+0.00|3.21|happy|Two quests today. A workbench, and sixty-four cobblestone.
+3.66|3.35|listen|
+7.46|4.60|thinking|The rules say you may craft. But I would like to do it myself. There is one problem.
+12.51|1.01|listen|
+13.98|2.64|worried|To make a crafting table, I need a crafting table.
