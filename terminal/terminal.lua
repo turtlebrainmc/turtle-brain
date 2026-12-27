@@ -306,4 +306,19 @@ term.setCursorPos(1, 1)
 print("Turtle Brain terminal is running on the monitor.")
 print("Type:  say [face] message")
 print("Faces: normal happy thinking worried error")
-parallel.waitForAny(display, function() shell.run("shell") end)
+-- Director: the server can start a scene with  /computercraft queue #900 scene <name>
+-- (no countdown, so it lines up with the voice track Claude starts at the same moment).
+local function director()
+  while true do
+    local _, cmd, name = os.pullEvent("computer_command")
+    if cmd == "scene" and name then
+      shell.run("scene", name, "now")
+    elseif cmd == "preload" and name then
+      shell.run("scene", name, "preload")
+    elseif cmd == "reset" then
+      os.queueEvent("tb_say", "Hi Lebotats!\n\nGood to see you. The turtles are standing by.", "happy", 2, true)
+    end
+  end
+end
+
+parallel.waitForAny(display, director, function() shell.run("shell") end)

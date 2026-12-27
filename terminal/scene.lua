@@ -4,20 +4,29 @@
 --   start   = seconds after the sync point (the screen going blank)
 --   seconds = how long the line is spoken (the mouth moves that long)
 --   face    = normal, happy, thinking, worried, error, or "listen" (the human is talking)
-local name = ...
+local name, mode = ...
 if not name then
   print("Usage: scene <name>   (example: scene ep1)")
   return
 end
 
-local url = "https://api.github.com/repos/turtlebrainmc/turtle-brain/contents/terminal/scenes/" .. name .. ".txt"
-local r = http.get(url, { ["Accept"] = "application/vnd.github.raw", ["User-Agent"] = "TurtleBrain" })
-if not r then
-  print("Couldn't download the scene '" .. name .. "'.")
-  return
+local cache = "scenes/" .. name .. ".txt"
+local text
+if mode == "now" and fs.exists(cache) then
+  local f = fs.open(cache, "r"); text = f.readAll(); f.close()   -- no download delay when started by the director
+else
+  local url = "https://api.github.com/repos/turtlebrainmc/turtle-brain/contents/terminal/scenes/" .. name .. ".txt"
+  local r = http.get(url, { ["Accept"] = "application/vnd.github.raw", ["User-Agent"] = "TurtleBrain" })
+  if not r then
+    print("Couldn't download the scene '" .. name .. "'.")
+    return
+  end
+  text = r.readAll(); r.close()
+  local f = fs.open(cache, "w"); f.write(text); f.close()
 end
+if mode == "preload" then print("Loaded " .. name) return end
 local cues = {}
-for line in r.readAll():gmatch("[^\n]+") do
+for line in text:gmatch("[^\n]+") do
   if not line:match("^%s*#") then
     local s, d, face, text = line:match("^%s*([%d%.]+)|([%d%.]+)|(%a+)|(.*)$")
     if s then
@@ -25,7 +34,6 @@ for line in r.readAll():gmatch("[^\n]+") do
     end
   end
 end
-r.close()
 if #cues == 0 then
   print("That scene has no cues.")
   return
@@ -33,6 +41,7 @@ end
 
 print(name .. ": " .. #cues .. " cues. Step back and face the monitor!")
 for i = 3, 1, -1 do
+  if mode == "now" then break end
   os.queueEvent("tb_say", "Scene starts in " .. i .. "...", "normal", 0, true)
   sleep(1)
 end
