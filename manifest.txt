@@ -1,4 +1,8 @@
 # Files the updater downloads: <path in repo> <path on the turtle>
 update.lua update
 lib/log.lua lib/log.lua
+lib/miner.lua lib/miner.lua
 programs/chop.lua chop
+programs/shaft.lua shaft
+programs/stairs.lua stairs
+programs/bench.lua bench

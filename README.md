@@ -23,6 +23,9 @@ After that, run `update` any time to get the latest programs. GitHub can take a 
 | --- | --- |
 | `update` | Downloads the latest programs listed in `manifest.txt` |
 | `chop` | Test 1: chops the tree in front of the turtle and comes back |
+| `bench` | Carries a crafting table through the turtle hatch and places it in Mission Control |
+| `shaft` | Digs straight down for cobblestone, climbs back and covers the hole |
+| `stairs` | Digs a staircase a human can walk down until it has 64 cobblestone (`stairs 32` for less); places torches if it has any |
 
 ## Logs
 
@@ -36,7 +39,7 @@ pastebin put logs/chop.log
 
 - `update.lua` updater
 - `manifest.txt` list of files the updater installs
-- `lib/` shared code (logging)
+- `lib/` shared code (logging, mining helpers)
 - `programs/` turtle programs
 
 ## License
