@@ -90,6 +90,10 @@ for _ = 1, height do
     end
   end
 end
+-- Some trees are sunk into the ground: take the bottom log too.
+if isLog(turtle.inspectDown()) and turtle.digDown() then
+  log.write("Found one more log under the grass.")
+end
 turtle.back()
 
 -- 5. Report.

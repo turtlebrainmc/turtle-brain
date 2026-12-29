@@ -2,7 +2,10 @@
 update.lua update
 lib/log.lua lib/log.lua
 lib/miner.lua lib/miner.lua
+lib/crafter.lua lib/crafter.lua
 programs/chop.lua chop
 programs/shaft.lua shaft
 programs/stairs.lua stairs
 programs/bench.lua bench
+programs/furnace.lua furnace
+programs/stoke.lua stoke
