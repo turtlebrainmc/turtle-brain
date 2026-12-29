@@ -1,0 +1,4 @@
+# Episode 3 s01-cold-open. start|seconds|face|text
+0.00|3.39|listen|
+3.84|1.04|normal|You had nineteen logs.
+5.34|1.65|listen|

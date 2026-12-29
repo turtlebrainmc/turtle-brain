@@ -1,0 +1,5 @@
+# Episode 3 s10-outro. start|seconds|face|text
+0.00|1.87|happy|Next time: a place to put all the stuff.
+2.32|2.00|listen|
+4.77|1.43|normal|Exactly. There is so much room.
+6.65|2.84|listen|
