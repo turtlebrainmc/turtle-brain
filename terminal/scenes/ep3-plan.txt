@@ -3,4 +3,4 @@
 3.46|1.67|listen|
 5.58|1.41|thinking|A log that has been through something.
 7.44|2.39|listen|
-10.29|2.30|worried|Thirty-five. You have nineteen. I see a problem.
+10.29|4.87|happy|Thirty-two. One log, one charcoal. The math is perfect. You, however, have nineteen.

@@ -1,5 +1,7 @@
-# Episode 3 s10-outro. start|seconds|face|text
-0.00|1.87|happy|Next time: a place to put all the stuff.
-2.32|2.00|listen|
-4.77|1.43|normal|Exactly. There is so much room.
-6.65|2.84|listen|
+# Episode 3 s12-outro. start|seconds|face|text
+0.00|2.43|happy|Next quest: four chests. That takes eight logs.
+2.88|3.95|listen|
+7.29|1.32|thinking|Correct. So we have a problem.
+9.05|2.07|listen|
+11.57|3.54|worried|You have three saplings. I have never waited for anything in my life.
+15.56|2.84|listen|

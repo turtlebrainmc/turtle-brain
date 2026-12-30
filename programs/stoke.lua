@@ -56,8 +56,8 @@ end
 
 -- 2. Work out the shopping list.
 local function plan()
-  local spare = miner.count(COAL)
-  local need = goal - miner.count(CHARCOAL)
+  local spare = miner.count(COAL) + inside("front", 2)
+  local need = goal - miner.count(CHARCOAL) - inside("front", 3)
   local n = math.max(need, 0)
   while n - math.max(0, math.ceil(n / PER_FUEL) - spare) < need do
     n = n + 1
@@ -69,16 +69,22 @@ local function moves(n)
 end
 miner.fuel(moves((plan())))
 local total, fuelTotal = plan()
-local logs = countLogs()
+-- Logs left in the furnace by an earlier try still count.
+local waiting = inside("front", 1)
+local logs = countLogs() + waiting
 if logs < total then
-  log.write(("I have %d logs. I need %d. More logs, please."):format(logs, total))
+  log.write(("I have %d logs. I need %d."):format(logs, total))
+  log.write(("%d more logs, please."):format(total - logs))
   crafter.drive(1, turtle.down)
   return
 end
-log.write(("Goal: %d charcoal. That takes %d logs."):format(goal, total))
+if waiting > 0 then
+  log.write(("%d logs were already inside."):format(waiting))
+end
+log.write(("This takes %d logs. The furnace eats too."):format(total))
 
 -- 3. Fly laps.
-local fed, got, fuelGiven = 0, 0, 0
+local fed, got, fuelGiven = waiting, -inside("front", 3), inside("front", 2)
 while got < total do
   -- side: one fuel, always one step ahead
   if fuelGiven < fuelTotal and inside("front", 2) == 0 and miner.selectItem(COAL, CHARCOAL) then
@@ -116,7 +122,8 @@ while got < total do
   -- bottom: wait for the charcoal
   crafter.drive(1, turtle.down)
   crafter.drive(1, turtle.forward)
-  local want, stuck = math.min(BATCH, total - got), 0
+  -- (oak and birch do not mix in there, so some laps are short)
+  local want, stuck = math.min(BATCH, math.max(fed - got, 1)), 0
   local last = -1
   while inside("top", 3) < want and stuck < 60 do
     local now = inside("top", 3)
