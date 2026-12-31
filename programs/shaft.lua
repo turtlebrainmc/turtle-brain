@@ -18,8 +18,8 @@ while miner.count(COBBLE) < goal do
     reason = "Low fuel"
     break
   end
-  if miner.fullBag() then
-    reason = "My bag is full"
+  if miner.fullInventory() then
+    reason = "My inventory is full"
     break
   end
   local ok, below = turtle.inspectDown()

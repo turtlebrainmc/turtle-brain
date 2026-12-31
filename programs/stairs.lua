@@ -53,8 +53,8 @@ while miner.count(COBBLE) < goal do
     reason = "That is enough stairs"
   elseif not miner.fuel(steps * 2 + 12) then
     reason = "Low fuel"
-  elseif miner.fullBag() then
-    reason = "My bag is full"
+  elseif miner.fullInventory() then
+    reason = "My inventory is full"
   else
     reason = step()
   end

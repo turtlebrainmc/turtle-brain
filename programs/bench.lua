@@ -38,7 +38,7 @@ local function canCraft()
   return peripheral.getType("left") == "workbench" or peripheral.getType("right") == "workbench"
 end
 
--- Crafting only works when nothing else is in the bag, so everything we are
+-- Crafting only works when nothing else is in the inventory, so everything we are
 -- not using waits on top of the turtle's head.
 local stashed = false
 local function stashExcept(keepSlot)

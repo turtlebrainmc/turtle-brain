@@ -8,9 +8,9 @@ function crafter.ready()
   return peripheral.getType("left") == "workbench" or peripheral.getType("right") == "workbench"
 end
 
--- Crafting also needs an otherwise empty bag, so everything we are not using
+-- Crafting also needs an otherwise empty inventory, so everything we are not using
 -- waits on top of the turtle's head. Keeps only `count` items in `keepSlot`.
--- Best to start with an empty bag: dropped things can roll off.
+-- Best to start with an empty inventory: dropped things can roll off.
 local stashed = 0
 function crafter.stash(keepSlot, count)
   stashed = 0

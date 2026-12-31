@@ -47,7 +47,7 @@ function miner.selectItem(...)
   return false
 end
 
-function miner.fullBag()
+function miner.fullInventory()
   for slot = 1, 16 do
     if turtle.getItemCount(slot) == 0 then
       return false
