@@ -67,6 +67,12 @@ function tunnel.down()
   return ok, why
 end
 
+-- Turning counts too. Waking up facing the wrong way is how you get lost.
+function tunnel.face(dir)
+  nav.face(dir)
+  tunnel.save()
+end
+
 local function isOre(ok, block)
   return ok and block.tags and block.tags["forge:ores"] == true
 end
@@ -88,20 +94,20 @@ function tunnel.vein(may, depth)
   end
   local home = nav.dir
   for i = 0, 3 do
-    nav.face(home + i)
+    tunnel.face(home + i)
     if isOre(turtle.inspect()) and may() and tunnel.forward() then
       tunnel.vein(may, depth + 1)
-      nav.face(home + i + 2)
+      tunnel.face(home + i + 2)
       tunnel.forward()
     end
   end
-  nav.face(home)
+  tunnel.face(home)
 end
 
 -- All the way out: sideways to the main tunnel first, then along it.
 function tunnel.home()
   local function run(dir, n)
-    nav.face(dir)
+    tunnel.face(dir)
     for _ = 1, n do
       local ok, why = tunnel.forward()
       if not ok then

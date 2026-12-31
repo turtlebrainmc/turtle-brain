@@ -105,19 +105,19 @@ end
 
 -- One slice of the main tunnel: 3 wide and 3 high, turtle in the middle row.
 local function slice()
-  nav.face(0)
+  tunnel.face(0)
   if not may() or not tunnel.forward() then
     return false
   end
   for _, side in ipairs({ 3, 1 }) do
-    nav.face(side)
+    tunnel.face(side)
     if not may() or not tunnel.forward() then
       return false
     end
     turtle.digUp()
     turtle.digDown()
     tunnel.vein(may)
-    nav.face(side + 2)
+    tunnel.face(side + 2)
     if not tunnel.forward() then
       return false
     end
@@ -125,13 +125,13 @@ local function slice()
   turtle.digUp()
   turtle.digDown()
   tunnel.vein(may)
-  nav.face(0)
+  tunnel.face(0)
   return true
 end
 
 -- A side tunnel, 1 wide and 2 high: out along the bottom, back along the top.
 local function branch(side)
-  nav.face(side)
+  tunnel.face(side)
   local out = 0
   for _ = 1, ARM do
     if not may() or not tunnel.forward() then
@@ -142,7 +142,7 @@ local function branch(side)
   end
   if out > 0 and tunnel.up() then
     tunnel.vein(may)
-    nav.face(side + 2)
+    tunnel.face(side + 2)
     for _ = 1, out - 1 do
       if not tunnel.forward() then
         return false
@@ -153,14 +153,14 @@ local function branch(side)
       return false
     end
   else
-    nav.face(side + 2)
+    tunnel.face(side + 2)
     for _ = 1, out do
       if not tunnel.forward() then
         return false
       end
     end
   end
-  nav.face(0)
+  tunnel.face(0)
   return true
 end
 
@@ -170,12 +170,15 @@ if before then
   nav.x = 0
   tunnel.home()
   nav.x = x
-  nav.face(0)
+  tunnel.face(0)
   tunnel.save()
 end
 
-while nav.x < LENGTH and may() do
+while may() do
   local arms = tunnel.extra and tunnel.extra.arms or 0
+  if nav.x >= LENGTH and arms >= LENGTH then
+    break
+  end
   if nav.x % EVERY == 0 and nav.x > arms then
     branch(3)
     branch(1)
@@ -190,7 +193,7 @@ end
 log.write(done() and "Got everything. Going home." or "Going home.")
 local ok, why = tunnel.home()
 if ok then
-  nav.face(0)
+  tunnel.face(0)
   tunnel.forget()
   log.write(("I came back! Coal: %d. Raw iron: %d. Fuel left: %d."):format(
     miner.count("minecraft:coal"), miner.count("minecraft:raw_iron"), turtle.getFuelLevel()))
