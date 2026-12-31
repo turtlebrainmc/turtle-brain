@@ -1,5 +1,8 @@
 -- stairs: dig a staircase a human can walk down, and collect cobblestone.
--- Every step is 1 forward and 1 down with 3 blocks of headroom. Holes in the
+-- Every step is 1 forward and 1 down, 4 blocks tall. On a slope that leaves a
+-- human 3 clear blocks over their feet, so nobody bumps their head. To do that
+-- the turtle flies one block above the ground and digs the row under itself.
+-- Holes in the
 -- floor get patched, and torches (if there are any on board) get placed on
 -- the way back up.
 -- Usage:  stairs [cobblestone wanted, default 64] [most steps, default 50]
@@ -43,15 +46,28 @@ local function step()
     return why
   end
   steps = steps + 1
-  if not turtle.detectDown() and miner.selectItem("minecraft:dirt", COBBLE) then
-    turtle.placeDown()
+  -- The row the human's feet go in. If it was already open there may be a cave
+  -- under it, so go and look, and patch the floor.
+  if turtle.detectDown() then
+    turtle.digDown()
+  elseif not miner.liquid(turtle.inspectDown) and turtle.down() then
+    if not turtle.detectDown() and miner.selectItem("minecraft:dirt", COBBLE) then
+      turtle.placeDown()
+    end
+    miner.go(turtle.digUp, turtle.up, turtle.detectUp)
   end
+end
+
+miner.fuel(12)
+if not miner.go(turtle.digUp, turtle.up, turtle.detectUp) then
+  log.write("I can't get off the ground. Is something on my head?")
+  return
 end
 
 while miner.count(COBBLE) < goal do
   if steps >= maxSteps then
     reason = "That is enough stairs"
-  elseif not miner.fuel(steps * 2 + 12) then
+  elseif not miner.fuel(steps * 2 + 16) then
     reason = "Low fuel"
   elseif miner.fullInventory() then
     reason = "My inventory is full"
@@ -87,6 +103,7 @@ for s = steps, 1, -1 do
     sleep(0.5)
   end
 end
+turtle.down()
 turtle.select(1)
 
 log.write(("Done! %d steps. Cobblestone: %d of %d. Fuel left: %s."):format(
