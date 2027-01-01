@@ -1,0 +1,5 @@
+# Episode 5 s13-outro. start|seconds|face|text
+0.00|2.45|happy|Next, we need glass. Glass is made of hot sand.
+2.90|1.67|listen|
+5.02|1.84|thinking|At the beach. I have never been to the beach.
+7.31|2.92|listen|

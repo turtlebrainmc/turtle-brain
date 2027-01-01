@@ -1,0 +1,8 @@
+# Episode 5 s08-say-it. start|seconds|face|text
+0.00|3.25|thinking|I could write a new program. But it would have to be inside the turtle.
+3.70|2.08|listen|
+6.24|1.18|normal|Yes. Somebody with legs.
+7.86|1.64|listen|
+9.95|0.45|worried|No.
+10.85|0.63|listen|
+11.93|0.79|worried|Human. Assist.

@@ -1,0 +1,4 @@
+# Episode 5 s01-cold-open. start|seconds|face|text
+0.00|1.48|normal|I have good news and bad news.
+1.93|1.33|listen|
+3.71|2.32|happy|I know exactly how far away Turtle One is.

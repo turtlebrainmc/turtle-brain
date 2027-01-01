@@ -1,0 +1,4 @@
+# Episode 5 s03-the-plan. start|seconds|face|text
+0.00|2.81|happy|Two quests. Thirty-two coal, and twenty-four raw iron.
+3.26|2.56|listen|
+6.26|1.56|normal|Correct. So I will remove the rocks.
