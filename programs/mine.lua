@@ -34,7 +34,7 @@ local function tidy()
   end
   for slot = 1, 16 do
     local item = turtle.getItemDetail(slot)
-    if item and JUNK[item.name:gsub("minecraft:", "")] then
+    if item and JUNK[(item.name:gsub("minecraft:", ""))] then
       if item.name == "minecraft:cobblestone" and not kept then
         kept = true
       else
@@ -83,7 +83,7 @@ local function slice()
     end
     turtle.digUp()
     turtle.digDown()
-    tunnel.vein(may)
+    tunnel.vein(may, 0, { 0 })
     tunnel.face(side + 2)
     if not tunnel.forward() then
       return false
@@ -91,7 +91,7 @@ local function slice()
   end
   turtle.digUp()
   turtle.digDown()
-  tunnel.vein(may)
+  tunnel.vein(may, 0, {})
   tunnel.face(0)
   return true
 end
@@ -105,16 +105,16 @@ local function branch(side)
       break
     end
     out = out + 1
-    tunnel.vein(may)
+    tunnel.vein(may, 0, { 1, 3 })
   end
   if out > 0 and tunnel.up() then
-    tunnel.vein(may)
+    tunnel.vein(may, 0, { 0, 1, 3 })
     tunnel.face(side + 2)
     for _ = 1, out - 1 do
       if not tunnel.forward() then
         return false
       end
-      tunnel.vein(may)
+      tunnel.vein(may, 0, { 1, 3 })
     end
     if not (tunnel.forward() and tunnel.down()) then
       return false

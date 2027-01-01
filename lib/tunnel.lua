@@ -79,7 +79,8 @@ end
 
 -- Follow a vein of ore, one block at a time, and come back to where it began.
 -- `may` is asked before every step. If it says no, we just turn back.
-function tunnel.vein(may, depth)
+-- `sides` saves time: 0 is ahead, 1 right, 2 behind, 3 left.
+function tunnel.vein(may, depth, sides)
   depth = depth or 0
   if depth > 24 then
     return
@@ -93,7 +94,7 @@ function tunnel.vein(may, depth)
     tunnel.up()
   end
   local home = nav.dir
-  for i = 0, 3 do
+  for _, i in ipairs(sides or { 0, 1, 3 }) do
     tunnel.face(home + i)
     if isOre(turtle.inspect()) and may() and tunnel.forward() then
       tunnel.vein(may, depth + 1)
