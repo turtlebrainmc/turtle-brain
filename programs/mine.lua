@@ -1,7 +1,7 @@
 -- mine: dig a tunnel, look at every rock, and keep the shiny ones.
 -- A main tunnel 3 wide and 3 high, with side tunnels every 4 blocks.
--- Setup: at the bottom of the stairs, one block above the floor, facing the
--- wall to dig into, with some charcoal on board.
+-- Setup: on the floor at the bottom of the stairs, facing the end wall, with
+-- some charcoal on board. It climbs one block and turns right to start.
 --
 -- Known problem: it never counts the steps back. comeback.lua does.
 
@@ -62,6 +62,9 @@ turtle.select(1)
 if turtle.getFuelLevel() == 0 then
   log.write("Charcoal, please.")
   return
+end
+if turtle.detectDown() and turtle.up() then
+  turtle.turnRight()
 end
 log.write(("Fuel: %d. That is %d steps. Plenty."):format(turtle.getFuelLevel(), turtle.getFuelLevel()))
 tunnel.save({ arms = 0 })

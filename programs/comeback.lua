@@ -97,6 +97,9 @@ local before = tunnel.load()
 if before then
   log.write(("I remember this place. %d steps from home."):format(tunnel.stepsHome()))
 else
+  if turtle.detectDown() and turtle.getFuelLevel() > 0 and turtle.up() then
+    turtle.turnRight() -- same start as mine.lua
+  end
   tunnel.save({ arms = 0 })
 end
 if not feed(tunnel.stepsHome() + SPARE + 20) then
