@@ -1,0 +1,5 @@
+# Episode 4 s12-outro. start|seconds|face|text
+0.00|3.02|happy|Next, we need coal and iron. Both are inside the ground.
+3.47|1.85|listen|
+5.76|2.24|worried|That is the problem. I cannot see through rocks.
+8.46|2.34|listen|

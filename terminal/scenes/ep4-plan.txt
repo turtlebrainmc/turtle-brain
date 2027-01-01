@@ -1,0 +1,6 @@
+# Episode 4 s03-the-plan. start|seconds|face|text
+0.00|2.59|happy|One quest today. Four chests. That is eight logs.
+3.04|1.67|listen|
+5.16|3.09|happy|We have three saplings. I read about them. They become trees.
+8.70|2.50|listen|
+11.65|0.76|thinking|Define wait.
