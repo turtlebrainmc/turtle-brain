@@ -44,7 +44,7 @@ pastebin put logs/chop.log
 
 ## The modpack
 
-`python3 quests/build_quests.py <folder> --player` makes the quest book for the public modpack, Turtle Brain Challenge. Same 30 quests, written for a human who does their own coding.
+`python3 quests/build_quests.py <folder> --player` makes the quest book for the public modpack, Turtle Brain Challenge. The same 30 quests, written for a human who does their own coding.
 
 ## License
 

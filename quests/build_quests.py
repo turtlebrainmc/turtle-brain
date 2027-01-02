@@ -2,7 +2,7 @@
 
 Usage: python3 build_quests.py <output_dir> [--player]
 --player makes the version for the public modpack: the text talks to the player, and the
-on-screen counter of the show is left out. Quest ids are the same in both.
+on-screen counter of the show is left out.
 Writes <output_dir>/data.snbt, chapter_groups.snbt and chapters/*.snbt.
 """
 import hashlib
@@ -16,7 +16,12 @@ OUT = ARGS[0] if ARGS else "ftbquests/quests"
 
 def qid(*parts):
     """Stable 16-hex-digit id from a name, so re-running keeps ids (and player progress)."""
-    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:16].upper()
+    n = int(hashlib.sha1("|".join(parts).encode()).hexdigest()[:16], 16)
+    if PLAYER:
+        # FTB Quests replaces ids above 7FFFFFFFFFFFFFFF with random ones, which breaks the
+        # links between quests. The show's world already has its own fixed ids, so leave those.
+        n &= 0x7FFFFFFFFFFFFFFF
+    return "%016X" % n
 
 
 def s(text):
