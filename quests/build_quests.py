@@ -1,13 +1,17 @@
 """Generate the Turtle Brain FTB Quests book (Minecraft 1.20.1, FTB Quests 2001.x) as SNBT files.
 
-Usage: python3 build_quests.py <output_dir>
+Usage: python3 build_quests.py <output_dir> [--player]
+--player makes the version for the public modpack: the text talks to the player, and the
+on-screen counter of the show is left out. Quest ids are the same in both.
 Writes <output_dir>/data.snbt, chapter_groups.snbt and chapters/*.snbt.
 """
 import hashlib
 import os
 import sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "ftbquests/quests"
+PLAYER = "--player" in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != "--player"]
+OUT = ARGS[0] if ARGS else "ftbquests/quests"
 
 
 def qid(*parts):
@@ -187,6 +191,32 @@ CHAPTERS = [
 ]
 
 
+# Text that changes in the public modpack.
+PLAYER_TEXT = {
+    "hello": dict(subtitle="Read the rules. Then write some code.", desc=[
+        "&bWelcome to the Turtle Brain Challenge.&r",
+        "",
+        "Beat this quest book using only turtles that you program yourself, in Lua.",
+        "",
+        "&eThe rules:&r",
+        "&a- Turtles break and place every block in the world.",
+        "&a- You may claim quests, craft, move items, and place or pick up turtles and computers.",
+        "&c- Anything else you do by hand is an assist. Keep count. Fewer assists is the score.",
+        "",
+        "Nothing stops you from cheating except you.",
+        "",
+        "Tick the box, then claim your first turtle. Right-click it once it is placed and type &ehelp&r."]),
+    "workbench": dict(subtitle="The turtle places it. You get to use it."),
+    "charcoal": dict(desc=["Smelt logs into charcoal, with a turtle loading and emptying the furnace.",
+                           "", "Bonus points if a program keeps the furnace stocked by itself."]),
+    "monitor": dict(desc=["Build a monitor wall at base to show what every turtle is doing."]),
+    "nether": dict(desc=["Get a turtle into the Nether and bring back blaze rods and soul sand.",
+                         "", "The turtles fight. You watch."]),
+    "finale": dict(desc=["&6The final boss.&r", "", "Summon the Wither and defeat it using only turtles.",
+                         "", "Bring back the Nether Star to prove your code can beat Minecraft."]),
+}
+
+
 def chapter_snbt(order, filename, title, icon, quests):
     lines = ["{",
              "\tdefault_hide_dependency_lines: false",
@@ -199,6 +229,8 @@ def chapter_snbt(order, filename, title, icon, quests):
              "\tquest_links: [ ]",
              "\tquests: ["]
     for q in quests:
+        if PLAYER:
+            q = {**q, **PLAYER_TEXT.get(q["key"], {})}
         deps = [qid(filename, d) for d in q.get("deps", [])]
         deps += [qid(c, k) for c, k in q.get("deps_external", [])]
         lines.append("\t\t{")
@@ -209,8 +241,9 @@ def chapter_snbt(order, filename, title, icon, quests):
         rws = q.get("rewards", [])
         parts = [reward(filename, q["key"], i, k, **kw) for i, (k, kw) in enumerate(rws)]
         # hidden reward: bump the on-screen quest counter when the quest is claimed
-        parts.append('{ id: %s, type: "command", command: "/scoreboard players add Quests turtlebrain 1", elevate_perms: true, silent: true, exclude_from_claim_all: false }'
-                     % s(qid(filename, q["key"], "counter")))
+        if not PLAYER:
+            parts.append('{ id: %s, type: "command", command: "/scoreboard players add Quests turtlebrain 1", elevate_perms: true, silent: true, exclude_from_claim_all: false }'
+                         % s(qid(filename, q["key"], "counter")))
         lines.append("\t\t\trewards: [%s]" % ", ".join(parts))
         if q.get("shape"):
             lines.append("\t\t\tshape: %s" % s(q["shape"]))
@@ -246,7 +279,7 @@ DATA = """{
 
 os.makedirs(os.path.join(OUT, "chapters"), exist_ok=True)
 with open(os.path.join(OUT, "data.snbt"), "w") as f:
-    f.write(DATA)
+    f.write(DATA.replace('title: "Turtle Brain"', 'title: "Turtle Brain Challenge"') if PLAYER else DATA)
 with open(os.path.join(OUT, "chapter_groups.snbt"), "w") as f:
     f.write("{\n\tchapter_groups: [ ]\n}\n")
 total = 0
